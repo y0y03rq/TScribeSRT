@@ -1,0 +1,31 @@
+# Built environment
+/build/
+/.gradle/
+/local.properties
+/.idea/
+/.vscode/
+
+# Generated files
+*.log
+*.lock
+
+# Large binary files (onnx models)
+*.onnx
+*.bin
+*.pt
+*.caffemodel
+
+# OS generated
+*.DS_Store
+Thumbs.db
+
+# Secret files
+local.properties
+*.env
+*.key
+*.pem
+
+# Compose specific
+/*
+!/gradle/
+!/src/
