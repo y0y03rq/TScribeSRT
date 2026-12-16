@@ -18,8 +18,7 @@ object VttParser {
                 val g = match.groupValues
                 val startMs = toMs(g[1], g[2], g[3], g[4])
                 val endMs = toMs(g[5], g[6], g[7], g[8])
-                val text = lines.drop(tsLineIndex + 1).joinToString("
-")
+                val text = lines.drop(tsLineIndex + 1).joinToString("\n")
                 result.add(
                     SubtitleItem(
                         projectId = projectId,
@@ -35,20 +34,15 @@ object VttParser {
     }
 
     fun format(items: List<SubtitleItem>, useTranslated: Boolean = false): String {
-        val body = items.joinToString("
-
-") { item ->
+        val body = items.joinToString("\n\n") { item ->
             val text = if (useTranslated && !item.translatedText.isNullOrBlank()) {
                 item.translatedText
             } else {
                 item.originalText
             }
-            "${formatMs(item.startMs)} --> ${formatMs(item.endMs)}
-$text"
+            "${formatMs(item.startMs)} --> ${formatMs(item.endMs)}\n$text"
         }
-        return "WEBVTT
-
-$body"
+        return "WEBVTT\n\n$body"
     }
 
     private fun toMs(h: String, m: String, s: String, ms: String): Long =

@@ -17,8 +17,7 @@ object SrtParser {
                 val g = match.groupValues
                 val startMs = toMs(g[1], g[2], g[3], g[4])
                 val endMs = toMs(g[5], g[6], g[7], g[8])
-                val text = lines.drop(tsLineIndex + 1).joinToString("
-")
+                val text = lines.drop(tsLineIndex + 1).joinToString("\n")
                 result.add(
                     SubtitleItem(
                         projectId = projectId,
@@ -40,12 +39,8 @@ object SrtParser {
             } else {
                 item.originalText
             }
-            "${idx + 1}
-${formatMs(item.startMs)} --> ${formatMs(item.endMs)}
-$text"
-        }.joinToString("
-
-")
+            "${idx + 1}\n${formatMs(item.startMs)} --> ${formatMs(item.endMs)}\n$text"
+        }.joinToString("\n\n")
     }
 
     private fun toMs(h: String, m: String, s: String, ms: String): Long =
