@@ -26,7 +26,4 @@ local.properties
 *.pem
 
 # Compose specific
-/*
-!/gradle/
-!/src/
 HANDOFF.md
